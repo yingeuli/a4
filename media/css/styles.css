@@ -1,0 +1,18 @@
+        input:required:invalid,
+        input:focus:invalid {
+            background-image: url(/images/invalid.png);
+            background-position: right 10px center;
+            background-repeat: no-repeat;
+        }
+
+        input:required:valid {
+            background-image: url(/images/valid.png);
+            background-position: right 10px center;
+            background-repeat: no-repeat;
+        }
+
+
+        .feedback-form {
+            max-width: 600px;
+            margin: 20px 0;
+        }

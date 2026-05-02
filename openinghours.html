@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Alice's Smart Tech - Opening Hours</title>
+    <link rel="stylesheet" href="media/css/styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>'
+</head>
+
+<body>
+  <div class='container'>
+        <nav>
+            <ul>
+                <li><a href="index.html"></a></li>
+                <li><a href="index.html"></a></li>
+                <li><a href="index.html"></a></li>
+            </ul>
+        </nav>
+        <div class='content'>
+            <div id='chart_div'></div>
+        </div>
+    </div>
+    
+    <div class="container mt-4">
+        <ul class="nav nav-pills mb-4">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="openinghours.html">Opening Hours</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+            <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+        </ul>
+
+        <div class="container">
+            <div class="content">
+       
+        <div class="row justify-content-center text-center">
+            <div class="col-md-8">
+                <p id="store-status" class="fw-bold text-danger text-center"></p>
+                <h1>Opening Hours</h1>
+                <p>Welcome to my shop. We are open the following hours:</p>
+                
+                <div class="col-md-6 mx-auto">
+                    <ul class="list-group shadow-sm">
+                        <li class="list-group-item" id="open-weekdays">Monday-Thursday: 08.00–16.00</li>
+                        <li class="list-group-item" id="open-friday">Friday: 08.00–14.00</li>
+                        <li class="list-group-item" id="open-weekends">Saturday-Sunday: Closed</li>
+                    </ul>
+                    <p class="mt-3 text-muted"><small>Hours are subject to change.</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+     </div>
+     </div>
+
+ <script type="text/javascript">
+function openStatus() {
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-CA'); 
+    const day = now.getDay(); 
+
+    const closedDates = ["2026-04-12", "2026-04-10", "2026-04-08"]; 
+    const message = document.getElementById("store-status");
+
+    if (closedDates.includes(dateStr)) {
+        message.innerText = "The store is closed today.";
+        return; 
+    }
+
+    if (day === 0 || day === 6) {
+        document.getElementById("open-weekends").classList.add("active");
+    } else if (day === 5) {
+        document.getElementById("open-friday").classList.add("active");
+    } else {
+        document.getElementById("open-weekdays").classList.add("active");
+    }
+}
+openStatus();
+
+</script>
+
+</body>
+</html>

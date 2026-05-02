@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Alice's Smart Tech - Products</title>
+    <link rel="stylesheet" href="media/css/styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+   
+</head>
+
+<body>
+    <div class='container'>
+        <nav>
+            <ul>
+                <li><a href="index.html"></a></li>
+                <li><a href="index.html"></a></li>
+                <li><a href="index.html"></a></li>
+            </ul>
+        </nav>
+        <div class='content'>
+            <div id='chart_div'></div>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <ul class="nav nav-pills mb-4">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="openinghours.html">Opening Hours</a></li>
+            <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+            <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+        </ul>
+
+        <div class="container">
+        <div class="content">
+            <h2>Current Products</h2>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Product</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">1</th>
+                            <td>Keyboard</td>
+                            <td>A mechanical keyboard</td>
+                            <td>599kr</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">2</th>
+                            <td>Mouse</td>
+                            <td>A gaming mouse</td>
+                            <td>499kr</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">3</th>
+                            <td>Headset</td>
+                            <td>A quality headset</td>
+                            <td>999kr</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div> </div>
+    </div> </div>
+
+    <div class="container mt-5">
+        <hr>
+        <h2 class="mb-4">Recommended for You</h2>
+        <div id="recommendations-container" class="row g-3">
+            </div>
+    </div>
+
+ <script>
+async function loadRecs() {
+    const container = document.getElementById('recommendations-container');
+    
+    try {
+        const response = await fetch('recommendations.json');
+        if (!response.ok) throw new Error("Could not fetch the data.");
+
+        const data = await response.json();
+        container.innerHTML = data.slice(0, 10).map(item => `
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">${item.title}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Suggested Product</h6>
+                        <p class="card-text">${item.body}</p>
+                        <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+    } catch (err) {
+        container.innerHTML = `
+            <div class="col-12">
+                <div class="alert alert-danger text-center" role="alert">
+                    <strong>Error:</strong> ${err.message}
+                </div>
+            </div>`;
+    }
+}
+
+loadRecs();
+</script>
+
+</body>
+</html>
